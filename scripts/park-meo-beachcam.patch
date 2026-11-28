@@ -1,0 +1,139 @@
+From 230d1cef7893da1106b17c08f0f30a8010d485dd Mon Sep 17 00:00:00 2001
+From: "cl-6.live@PrompTugal.dinis" <cl-6.live@PrompTugal.dinis>
+Date: Sat, 28 Nov 2026 16:11:42 +0000
+Subject: [PATCH] cl-6.live@PrompTugal.dinis: park the 19 MEO BeachCam cameras
+ (Dinis, 28 Nov), not pushed
+
+Agent: cl-6.live@PrompTugal.dinis
+Claude-Session: https://claude.ai/code/session_016CrbJMc7qc59eSmeqUAW6q
+---
+ scripts/live/generate.mjs | 15 +++++++--
+ src/data/parked.json      | 69 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 82 insertions(+), 2 deletions(-)
+ create mode 100644 src/data/parked.json
+
+diff --git a/scripts/live/generate.mjs b/scripts/live/generate.mjs
+index e14e500..825c64d 100644
+--- a/scripts/live/generate.mjs
++++ b/scripts/live/generate.mjs
+@@ -1,7 +1,7 @@
+ // live.promptugal.news: builds the pages and the API from data.promptugal.news's camera register
+ // and its by-place weather. live.b@PrompTugal.dinis, 2026-11-18. Node built-ins only.
+ // We keep metadata only: no frame, snapshot or stream is ever fetched, stored or re-hosted here.
+-import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
++import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+ import { join, resolve, sep } from 'node:path';
+ import { esc, clean, safeUrl, fetchJson, normaliseCamera, embedDecision, normaliseHistory, DATA_HOST } from './lib.mjs';
+ import { previewNumbers, previewJson, previewSvg } from './preview.mjs';
+@@ -134,7 +134,10 @@ ${creditHtml(c)}
+ `;
+ }
+ 
+-const STATE = { read_at: '', register: 'not read', register_status: null, skipped: [] };
++const STATE = { read_at: '', register: 'not read', register_status: null, skipped: [], parked: [] };
++// Parked cameras: ids to leave out, with the reason, the date and who asked (a data file, so a parked camera comes back by deleting its id).
++const PARKED_DOC = existsSync('src/data/parked.json') ? JSON.parse(readFileSync('src/data/parked.json', 'utf8')) : { parked: [] };
++const PARKED = new Set((PARKED_DOC.parked || []).map((x) => x.id));
+ 
+ // ---------- weather by place ----------
+ function weatherOf(now) {
+@@ -331,6 +334,8 @@ export async function generate(outDir = '_site', opts = {}) {
+     for (const raw of list) {
+       const r = normaliseCamera(raw, placeIds);
+       if (r.skip) { STATE.skipped.push(r.skip); continue; }
++      // Parked (src/data/parked.json): kept out of every page and the API, never deleted from the register; listed on /parked/.
++      if (PARKED.has(r.camera.id)) { if (!seen.has(r.camera.id)) { seen.add(r.camera.id); STATE.parked.push({ id: r.camera.id, name: r.camera.name, place: r.camera.place, operator: r.camera.operator.name }); } continue; }
+       if (seen.has(r.camera.id)) { STATE.skipped.push(`${r.camera.id}: duplicate id`); continue; }
+       seen.add(r.camera.id);
+       cameras.push(r.camera);
+@@ -493,6 +498,12 @@ ${view}
+     const body = text.replace(/^<!-- (title|description): .+ -->\n/gm, '');
+     write(`${name}/index.html`, page({ path: `/${name}/`, current: `/${name}/`, title, description, body }));
+   }
++  // the note on parked cameras
++  if (PARKED_DOC.parked && PARKED_DOC.parked.length) {
++    const rows = STATE.parked.map((c) => `<li>${esc(c.name)} (${esc(c.operator)}, ${esc(c.place)})</li>`).join('');
++    const body = `<h1>Parked cameras</h1><p>${esc(PARKED_DOC.reason || '')}</p><p>${esc(PARKED_DOC.asked_by || '')}, ${esc(PARKED_DOC.date || '')}. Parked means hidden from every page and from the API; nothing is deleted from the register.</p><ul>${rows}</ul>`;
++    write('parked/index.html', page({ path: '/parked/', current: '/parked/', title: 'Parked cameras: PrompTugal.news Live', description: 'Cameras kept off this site for now, and why.', body }));
++  }
+   if (BAR) json('assets/sites-bar/bar.json', { license: { name: 'Apache-2.0', url: 'https://www.apache.org/licenses/LICENSE-2.0' }, about: `The sites bar this build rendered (sites bar ${BAR_V}), kept so the next build can use it if the registry is down; used only by a build of the same version.`, version: BAR_V, from: STATE.bar, at: STATE.read_at, html: BAR });
+   // the preview for the sites bar
+   const pn = previewNumbers(cameras, STATE.read_at);
+diff --git a/src/data/parked.json b/src/data/parked.json
+new file mode 100644
+index 0000000..e8eeebc
+--- /dev/null
++++ b/src/data/parked.json
+@@ -0,0 +1,69 @@
++{
++ "about": "Cameras parked on live.promptugal.news: left out of every page and the API at build, never deleted from the register. To bring one back, delete its entry.",
++ "license": {
++  "name": "CC BY 4.0",
++  "url": "https://creativecommons.org/licenses/by/4.0/"
++ },
++ "reason": "Dinis: \"park all these videos from Meo\". Every camera whose operator is MEO BeachCam is parked.",
++ "asked_by": "Dinis, 28 Nov 2026, via cl-6.conductor@PrompTugal.dinis",
++ "date": "2026-11-28",
++ "parked": [
++  {
++   "id": "meo-alvor"
++  },
++  {
++   "id": "meo-alvor-nascente"
++  },
++  {
++   "id": "meo-armacao-de-pera"
++  },
++  {
++   "id": "meo-carvoeiro"
++  },
++  {
++   "id": "meo-cordoama"
++  },
++  {
++   "id": "meo-ilha-do-farol"
++  },
++  {
++   "id": "meo-meia-praia"
++  },
++  {
++   "id": "meo-monte-clerigo"
++  },
++  {
++   "id": "meo-praia-da-alagoa"
++  },
++  {
++   "id": "meo-praia-da-gale"
++  },
++  {
++   "id": "meo-praia-da-rocha-panoramica"
++  },
++  {
++   "id": "meo-praia-de-faro-este"
++  },
++  {
++   "id": "meo-praia-de-faro-oeste"
++  },
++  {
++   "id": "meo-praia-do-alemao"
++  },
++  {
++   "id": "meo-praia-do-peneco"
++  },
++  {
++   "id": "meo-praia-do-vau"
++  },
++  {
++   "id": "meo-praia-verde"
++  },
++  {
++   "id": "meo-sagres"
++  },
++  {
++   "id": "meo-vilamoura"
++  }
++ ]
++}
+-- 
+2.43.0
+
