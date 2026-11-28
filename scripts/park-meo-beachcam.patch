@@ -1,4 +1,4 @@
-From e67ef1457fa176d54e9ec53284d6860f6297e417 Mon Sep 17 00:00:00 2001
+From e5ab5b83c461f77f9ec8958ec00f5701a63fa65e Mon Sep 17 00:00:00 2001
 From: "cl-6.live@PrompTugal.dinis" <cl-6.live@PrompTugal.dinis>
 Date: Sat, 28 Nov 2026 16:11:42 +0000
 Subject: [PATCH] cl-6.live@PrompTugal.dinis: park the 19 MEO BeachCam cameras
@@ -8,12 +8,12 @@ Agent: cl-6.live@PrompTugal.dinis
 Claude-Session: https://claude.ai/code/session_016CrbJMc7qc59eSmeqUAW6q
 ---
  scripts/live/generate.mjs | 15 +++++++--
- src/data/parked.json      | 69 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 82 insertions(+), 2 deletions(-)
+ src/data/parked.json      | 67 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 80 insertions(+), 2 deletions(-)
  create mode 100644 src/data/parked.json
 
 diff --git a/scripts/live/generate.mjs b/scripts/live/generate.mjs
-index e14e500..825c64d 100644
+index e14e500..94e6c55 100644
 --- a/scripts/live/generate.mjs
 +++ b/scripts/live/generate.mjs
 @@ -1,7 +1,7 @@
@@ -53,7 +53,7 @@ index e14e500..825c64d 100644
 +  // the note on parked cameras
 +  if (PARKED_DOC.parked && PARKED_DOC.parked.length) {
 +    const rows = STATE.parked.map((c) => `<li>${esc(c.name)} (${esc(c.operator)}, ${esc(c.place)})</li>`).join('');
-+    const body = `<h1>Parked cameras</h1><p>${esc(PARKED_DOC.reason || '')}</p><p>${esc(PARKED_DOC.asked_by || '')}, ${esc(PARKED_DOC.date || '')}. Parked means hidden from every page and from the API; nothing is deleted from the register.</p><ul>${rows}</ul>`;
++    const body = `<h1>Parked cameras</h1><p>${esc(PARKED_DOC.note || '')} Parked means hidden from every page and from the API; nothing is deleted from the register.</p><ul>${rows}</ul>`;
 +    write('parked/index.html', page({ path: '/parked/', current: '/parked/', title: 'Parked cameras: PrompTugal.news Live', description: 'Cameras kept off this site for now, and why.', body }));
 +  }
    if (BAR) json('assets/sites-bar/bar.json', { license: { name: 'Apache-2.0', url: 'https://www.apache.org/licenses/LICENSE-2.0' }, about: `The sites bar this build rendered (sites bar ${BAR_V}), kept so the next build can use it if the registry is down; used only by a build of the same version.`, version: BAR_V, from: STATE.bar, at: STATE.read_at, html: BAR });
@@ -61,19 +61,17 @@ index e14e500..825c64d 100644
    const pn = previewNumbers(cameras, STATE.read_at);
 diff --git a/src/data/parked.json b/src/data/parked.json
 new file mode 100644
-index 0000000..e8999f7
+index 0000000..ff5b0e9
 --- /dev/null
 +++ b/src/data/parked.json
-@@ -0,0 +1,69 @@
+@@ -0,0 +1,67 @@
 +{
-+ "about": "Cameras parked on live.promptugal.news: left out of every page and the API at build, never deleted from the register. To bring one back, delete its entry.",
++ "about": "Cameras parked on live.promptugal.news: left out of every page and the API at build, never deleted from the register. To bring one back, delete its entry. Who asked and why is kept in the agent's own record, not here.",
 + "license": {
 +  "name": "CC BY 4.0",
 +  "url": "https://creativecommons.org/licenses/by/4.0/"
 + },
-+ "reason": "Parked at the operator's request: every camera whose operator is MEO BeachCam.",
-+ "asked_by": "Dinis, 28 Nov 2026, via cl-6.conductor@PrompTugal.dinis",
-+ "date": "2026-11-28",
++ "note": "Parked at the editor's request, 28 Nov 2026.",
 + "parked": [
 +  {
 +   "id": "meo-alvor"
