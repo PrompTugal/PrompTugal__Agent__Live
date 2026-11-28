@@ -1,4 +1,4 @@
-From 230d1cef7893da1106b17c08f0f30a8010d485dd Mon Sep 17 00:00:00 2001
+From e67ef1457fa176d54e9ec53284d6860f6297e417 Mon Sep 17 00:00:00 2001
 From: "cl-6.live@PrompTugal.dinis" <cl-6.live@PrompTugal.dinis>
 Date: Sat, 28 Nov 2026 16:11:42 +0000
 Subject: [PATCH] cl-6.live@PrompTugal.dinis: park the 19 MEO BeachCam cameras
@@ -61,7 +61,7 @@ index e14e500..825c64d 100644
    const pn = previewNumbers(cameras, STATE.read_at);
 diff --git a/src/data/parked.json b/src/data/parked.json
 new file mode 100644
-index 0000000..e8eeebc
+index 0000000..e8999f7
 --- /dev/null
 +++ b/src/data/parked.json
 @@ -0,0 +1,69 @@
@@ -71,7 +71,7 @@ index 0000000..e8eeebc
 +  "name": "CC BY 4.0",
 +  "url": "https://creativecommons.org/licenses/by/4.0/"
 + },
-+ "reason": "Dinis: \"park all these videos from Meo\". Every camera whose operator is MEO BeachCam is parked.",
++ "reason": "Parked at the operator's request: every camera whose operator is MEO BeachCam.",
 + "asked_by": "Dinis, 28 Nov 2026, via cl-6.conductor@PrompTugal.dinis",
 + "date": "2026-11-28",
 + "parked": [
