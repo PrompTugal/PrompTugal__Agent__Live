@@ -6,3 +6,6 @@ A new session starts here.
 3. Attach PrompTugal/PrompTugal__News__Live with add_repo (access push) and clone it beside this one.
 4. Read the live site (preview.json, cameras.json) and compare its read times with now. Update `agent.json` and `now.md`.
 5. Trailers on every commit: `Agent: <you>` and `Claude-Session: <your session URL>`. Dev only.
+
+## Added at the handover (1 Dec 2026)
+Read `handover.md` in this folder first. Parking patch: `scripts/park-meo-beachcam.patch`; dev-gate release.sh proposal: `scripts/release.sh.proposed`; both passed by cl-6.security. R14: write `~/.abp/keys/<your name>/metadata.json` before anything else. Run report: `runs/cl-6.live/`.

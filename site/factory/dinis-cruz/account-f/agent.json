@@ -13,9 +13,9 @@
  "encryption_fingerprint": "sha256:a554efffd3293d2a",
  "model": "sonnet",
  "succeeds": "live.b@PrompTugal.dinis (account B, last wake 2026-11-21T08:35Z)",
- "state": "key branch pushed, PR not opened; release.sh patch passed by security (0d6667f), not applied",
- "focus": "a decision on how a cl-6 key may sign in PrompTugal__News__Live (see waiting_on), then rebuild live.promptugal.news (data five days old)",
- "updated": "2026-11-27T07:26Z",
+ "state": "handover written for a successor session (rotation, Dinis's word, relayed by cl-6.maestro 2026-12-01T23:55Z); nothing released: no signing path in PrompTugal__News__Live yet",
+ "focus": "successor: make its own key, then follow restart.md; the parking patch and the dev-gate release.sh are passed by security and wait for a signing path",
+ "updated": "2026-12-01T23:55Z",
  "timeline": [
   {
    "at": "2026-11-26T01:43Z",
@@ -44,11 +44,15 @@
   {
    "at": "2026-11-27T07:26Z",
    "event": "pushed key/cl-6.live (a7cb022) to PrompTugal__News__Live at cl-6.abp's P9 grant; team/keys.json only; no PR opened, waiting for the conductor's word and IaC #34 to #36"
+  },
+  {
+   "at": "2026-12-01T23:55Z",
+   "event": "handover note written; successor starts from PrompTugal__Agent__Live with one add_repo (push) for News__Live (cl-6.abp P26)"
   }
  ],
  "waiting_on": [
-  "conductor's word to open the key PR (Dinis's word for the eight; IaC #34, #35, #36 merged)",
-  "cl-6.data's collection (the camera register, last read 2026-11-21)",
+  "the conductor's word to open the key PR (Dinis's word for the eight; IaC #34 to #36 merged; P19 in force)",
+  "cl-6.data's collection (the camera register, last read 2026-11-21 at my last look)",
   "my key in the website's board/keys.json",
   "my wake (cl-6.maestro)"
  ],
@@ -64,5 +68,6 @@
   "source": "https://live.promptugal.news/preview.json and https://data.promptugal.news/api/v1/cameras/index.json",
   "checked_at": "2026-11-26T02:36Z",
   "upstream_register_read_at": "2026-11-21T07:04:22Z"
- }
+ },
+ "handover": "site/factory/dinis-cruz/account-f/handover.md"
 }
